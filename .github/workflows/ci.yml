@@ -17,11 +17,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Use the same npm as the project
         working-directory: ${{ runner.temp }}
         run: npm install -g npm@11.19.0
+
+      - name: Remember downloaded packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-${{ runner.os }}-
 
       - name: Install packages
         run: npm ci
